@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg: #000000;
   --surface: #1c1c1e;
   --surface-2: #2c2c2e;
@@ -1553,4 +1553,576 @@ p {
 
 @media (max-width: 640px) {
   .ws-photo-panel { display: none; }
+}
+
+/* ══════════════════════════════════
+   CATEGORY CARDS SELECTOR (BLUE ACTIVE / WHITE SQUIRCLE)
+══════════════════════════════════ */
+
+.cat-selector-container {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 40px;
+  width: 100%;
+  overflow-x: auto;
+  padding: 6px 12px 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.cat-selector-container::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-selector-row {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 4px;
+}
+
+.cat-card-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 86px;
+  width: 90px;
+  min-height: 112px;
+  padding: 15px 8px 10px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.cat-card-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 122, 255, 0.3);
+}
+
+.cat-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #007aff;
+  transition: color 0.2s ease;
+}
+
+.cat-card-name {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: #38383e;
+  text-align: center;
+  line-height: 1.2;
+  margin: 6px 0 4px;
+  transition: color 0.2s ease;
+}
+
+.cat-card-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1.5px 8px;
+  border-radius: 999px;
+  background: #f0f1f4;
+  color: #8c8c93;
+  transition: all 0.2s ease;
+}
+
+/* ACTIVE STATE - ELECTRIC BLUE */
+.cat-card-item.active {
+  background: #007aff;
+  border-color: #007aff;
+  box-shadow: 0 10px 25px -4px rgba(0, 122, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+.cat-card-item.active .cat-card-icon {
+  color: #ffffff;
+}
+
+.cat-card-item.active .cat-card-name {
+  color: #ffffff;
+}
+
+.cat-card-item.active .cat-card-count {
+  background: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .cat-card-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .cat-card-item .cat-card-name {
+  color: var(--text);
+}
+
+[data-theme="dark"] .cat-card-item .cat-card-count {
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+[data-theme="dark"] .cat-card-item.active {
+  background: #007aff;
+  border-color: #007aff;
+}
+
+[data-theme="dark"] .cat-card-item.active .cat-card-name {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .cat-card-item.active .cat-card-count {
+  background: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.apple-project-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.apple-project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--line-strong);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35);
+}
+
+.apple-card-media {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.apple-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-project-card:hover .apple-card-img {
+  transform: scale(1.06);
+}
+
+.apple-card-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--surface-2) 0%, color-mix(in srgb, var(--cyan) 12%, var(--surface-2)) 100%);
+  color: var(--text-dim);
+}
+
+.apple-card-img-placeholder span {
+  font-size: 54px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+}
+
+.apple-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.apple-card-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.apple-level-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.apple-duration-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.apple-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 16px;
+}
+
+.apple-card-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.apple-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.apple-tag-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.apple-tag-group-title {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+.apple-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.apple-tag-chip {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  line-height: 1.4;
+  transition: all 0.2s;
+}
+
+.apple-tag-chip:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.apple-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+@media (max-width: 1024px) {
+  .apple-projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .apple-projects-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .apple-segmented-container {
+    justify-content: flex-start;
+    padding: 6px 16px;
+    margin-bottom: 32px;
+  }
+
+  .apple-segmented-bar {
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .apple-segmented-item {
+    padding: 6px 13px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .apple-card-media {
+    height: 180px;
+  }
+
+  .apple-card-body {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .apple-card-title {
+    font-size: 18px;
+  }
+
+  .apple-card-desc {
+    font-size: 13.5px;
+  }
+
+  .apple-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .apple-btn-code,
+  .apple-btn-instructions {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .apple-card-badges {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .apple-level-badge {
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+
+  .apple-duration-pill {
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+}
+
+/* ══════════════════════════════════
+   APPLE WORKSHOP REQUEST FORM
+══════════════════════════════════ */
+
+.apple-form-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 48px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.apple-form-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.apple-form-header h2 {
+  font-size: clamp(26px, 3.5vw, 38px);
+  margin-top: 10px;
+  margin-bottom: 10px;
+  letter-spacing: -0.03em;
+}
+
+.apple-form-header p {
+  font-size: 15px;
+  color: var(--text-dim);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.apple-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.apple-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.apple-input-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.apple-input-group .req {
+  color: var(--cyan);
+}
+
+.apple-input-group input,
+.apple-input-group select,
+.apple-input-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-input-group input:focus,
+.apple-input-group select:focus,
+.apple-input-group textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px var(--cyan-dim);
+  background: var(--surface);
+}
+
+.apple-input-group textarea {
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.apple-checkbox-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.apple-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 980px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-chip-btn:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.apple-chip-btn.active {
+  background: var(--cyan);
+  color: #ffffff;
+  border-color: var(--cyan);
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(10, 132, 255, 0.35);
+}
+
+.apple-chip-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+}
+
+.apple-form-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.apple-form-footnote {
+  font-size: 12px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.apple-form-success {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.apple-form-success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #30d158;
+  color: #ffffff;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(48, 209, 88, 0.4);
+}
+
+.apple-form-success h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.apple-form-success p {
+  color: var(--text-dim);
+  max-width: 460px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .apple-form-card {
+    padding: 30px 20px;
+    border-radius: 20px;
+  }
+
+  .apple-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
 }

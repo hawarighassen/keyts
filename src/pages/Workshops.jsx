@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 /* ── Same SVG backdrop pattern as RoboticsPlatform ── */
@@ -192,6 +192,246 @@ const FAQ_ITEMS = [
   { q: "Do you travel outside the city?", a: "Yes — we have facilitated workshops across multiple regions. Travel fees may apply depending on distance. Contact us to discuss your location." },
 ];
 
+import { submitWorkshopRequest } from "../services/workshopsApi.js";
+
+/* ── Workshop Request Form ── */
+function WorkshopRequestForm() {
+  const [form, setForm] = useState({
+    contactName: "",
+    email: "",
+    phone: "",
+    organizationType: "School",
+    interestedIn: ["Classroom Workshop"],
+    groupSizeAge: "",
+    preferredDate: "",
+    location: "",
+    notes: "",
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
+
+  const interestOptions = [
+    "Classroom Workshop",
+    "After-School Club",
+    "Special Event / Party",
+    "Custom Program",
+  ];
+
+  const handleInterestToggle = (option) => {
+    setForm((prev) => {
+      const exists = prev.interestedIn.includes(option);
+      if (exists) {
+        if (prev.interestedIn.length === 1) return prev; // Keep at least one
+        return { ...prev, interestedIn: prev.interestedIn.filter((i) => i !== option) };
+      }
+      return { ...prev, interestedIn: [...prev.interestedIn, option] };
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSubmitting(true);
+    try {
+      await submitWorkshopRequest(form);
+      setSuccess(true);
+      setForm({
+        contactName: "",
+        email: "",
+        phone: "",
+        organizationType: "School",
+        interestedIn: ["Classroom Workshop"],
+        groupSizeAge: "",
+        preferredDate: "",
+        location: "",
+        notes: "",
+      });
+    } catch (err) {
+      setError(err.message || "Failed to submit workshop request. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <section id="workshop-request-form" className="section" aria-labelledby="ws-form-title">
+      <div className="container">
+        <div className="apple-form-card">
+          <div className="apple-form-header">
+            <span className="eyebrow">Get started</span>
+            <h2 id="ws-form-title">Ready to spark curiosity in your students?</h2>
+            <p>Tell us about your group and we will design the perfect workshop experience. Fill out the form below and we&apos;ll get back to you with a custom quote.</p>
+          </div>
+
+          {success ? (
+            <div className="apple-form-success">
+              <div className="apple-form-success-icon">✓</div>
+              <h3>Thank you for your request!</h3>
+              <p>We have received your workshop details and will contact you within 24-48 hours with a customized proposal.</p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                style={{ marginTop: 20 }}
+                onClick={() => setSuccess(false)}
+              >
+                Submit another request
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="apple-workshop-form">
+              {error && <div className="alert alert-error">{error}</div>}
+
+              <div className="apple-form-grid">
+                {/* Contact Name */}
+                <div className="apple-input-group">
+                  <label htmlFor="ws-contactName">Contact Name <span className="req">*</span></label>
+                  <input
+                    id="ws-contactName"
+                    type="text"
+                    required
+                    placeholder="Ex: John Doe"
+                    value={form.contactName}
+                    onChange={(e) => setForm({ ...form, contactName: e.target.value })}
+                  />
+                </div>
+
+                {/* Email Address */}
+                <div className="apple-input-group">
+                  <label htmlFor="ws-email">Email Address <span className="req">*</span></label>
+                  <input
+                    id="ws-email"
+                    type="email"
+                    required
+                    placeholder="Ex: john@school.edu"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  />
+                </div>
+
+                {/* Phone Number */}
+                <div className="apple-input-group">
+                  <label htmlFor="ws-phone">Phone Number</label>
+                  <input
+                    id="ws-phone"
+                    type="tel"
+                    placeholder="Ex: +216 XX XXX XXX"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  />
+                </div>
+
+                {/* Organization Type */}
+                <div className="apple-input-group">
+                  <label htmlFor="ws-orgType">Organization Type</label>
+                  <select
+                    id="ws-orgType"
+                    value={form.organizationType}
+                    onChange={(e) => setForm({ ...form, organizationType: e.target.value })}
+                  >
+                    <option value="School">School</option>
+                    <option value="University">University / College</option>
+                    <option value="Community Center">Community Center</option>
+                    <option value="Company / Corporate">Company / Corporate</option>
+                    <option value="Individual / Parent">Individual / Parent</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Interested In (Checkboxes/Chips) */}
+              <div className="apple-input-group" style={{ marginTop: 18 }}>
+                <label>Interested In <span className="req">*</span> <small style={{ color: "var(--text-faint)", fontWeight: 400 }}>(Select all that apply)</small></label>
+                <div className="apple-checkbox-chips">
+                  {interestOptions.map((opt) => {
+                    const checked = form.interestedIn.includes(opt);
+                    return (
+                      <button
+                        type="button"
+                        key={opt}
+                        className={`apple-chip-btn ${checked ? "active" : ""}`}
+                        onClick={() => handleInterestToggle(opt)}
+                      >
+                        <span className="apple-chip-checkbox">{checked ? "✓" : "+"}</span>
+                        <span>{opt}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="apple-form-grid" style={{ marginTop: 18 }}>
+                {/* Est. Group Size & Age */}
+                <div className="apple-input-group">
+                  <label htmlFor="ws-groupSizeAge">Est. Group Size &amp; Age <span className="req">*</span></label>
+                  <input
+                    id="ws-groupSizeAge"
+                    type="text"
+                    required
+                    placeholder="Ex: 25 students, 4th grade"
+                    value={form.groupSizeAge}
+                    onChange={(e) => setForm({ ...form, groupSizeAge: e.target.value })}
+                  />
+                </div>
+
+                {/* Preferred Date */}
+                <div className="apple-input-group">
+                  <label htmlFor="ws-preferredDate">Preferred Date</label>
+                  <input
+                    id="ws-preferredDate"
+                    type="date"
+                    value={form.preferredDate}
+                    onChange={(e) => setForm({ ...form, preferredDate: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              {/* Location / Address */}
+              <div className="apple-input-group" style={{ marginTop: 18 }}>
+                <label htmlFor="ws-location">Location / Address</label>
+                <input
+                  id="ws-location"
+                  type="text"
+                  placeholder="Where will the workshop take place?"
+                  value={form.location}
+                  onChange={(e) => setForm({ ...form, location: e.target.value })}
+                />
+              </div>
+
+              {/* Additional Notes */}
+              <div className="apple-input-group" style={{ marginTop: 18 }}>
+                <label htmlFor="ws-notes">Additional Notes</label>
+                <textarea
+                  id="ws-notes"
+                  rows={4}
+                  placeholder="Tell us more about your needs, learning goals, or any questions..."
+                  value={form.notes}
+                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                />
+              </div>
+
+              {/* Submit & Footnote */}
+              <div className="apple-form-footer" style={{ marginTop: 26 }}>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn btn-primary"
+                  style={{ minWidth: 220, padding: "12px 28px", fontSize: "15px" }}
+                >
+                  {submitting ? "Submitting..." : "Submit Workshop Request"}
+                </button>
+                <p className="apple-form-footnote">
+                  * Required fields. We&apos;ll contact you within 24-48 hours.
+                </p>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ── Page ── */
 export default function Workshops() {
   return (
@@ -221,8 +461,8 @@ export default function Workshops() {
             <span><b>30+</b> schools</span>
             <span><b>All</b> age levels</span>
           </div>
-          <a className="platform-explore" href="#ws-programs">
-            Explore programs <span aria-hidden="true">↓</span>
+          <a className="platform-explore" href="#workshop-request-form">
+            Book a Workshop <span aria-hidden="true">↓</span>
           </a>
         </div>
       </section>
@@ -395,18 +635,8 @@ export default function Workshops() {
         </div>
       </section>
 
-      {/* ════════ CTA — reuse .cta-section ════════ */}
-      <section className="cta-section">
-        <div className="container">
-          <span className="eyebrow">Get started</span>
-          <h2>Ready to spark curiosity in your students?</h2>
-          <p>Tell us about your group and we will design the perfect workshop experience.</p>
-          <div className="cta-actions">
-            <Link to="/contact" className="btn btn-primary">Book a Workshop →</Link>
-            <Link to="/about" className="btn">Learn More</Link>
-          </div>
-        </div>
-      </section>
+      {/* ════════ REQUEST A WORKSHOP FORM — "Ready to spark curiosity in your students?" ════════ */}
+      <WorkshopRequestForm />
 
     </div>
   );
