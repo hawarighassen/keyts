@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 
 /* ── Same SVG backdrop pattern as RoboticsPlatform ── */
 function WorkshopHeroArt() {
@@ -444,7 +443,7 @@ export default function Workshops() {
 
         {/* Real photo from latest workshop — right side overlay */}
         <div className="ws-photo-panel" aria-hidden="true">
-          <img src="/workshop-gallery.png" alt="" />
+          <img src="/workshop-gallery.png" alt="" loading="lazy" decoding="async" />
         </div>
 
         <div className="platform-hero-content container">

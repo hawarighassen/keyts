@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function ThreeDPrinting() {
   return (
     <div style={{ paddingTop: "60px", paddingBottom: "80px" }}>
@@ -33,9 +35,9 @@ export default function ThreeDPrinting() {
             <p style={{ fontSize: "14px", marginBottom: "20px", color: "var(--text-dim)" }}>
               Have an STL, OBJ, or STEP file ready? Send it to our team to get an instant quote and printing schedule.
             </p>
-            <a href="https://yubokits.vercel.app/contact" className="btn btn-primary" style={{ display: "inline-flex" }}>
+            <Link to="/contact" className="btn btn-primary" style={{ display: "inline-flex" }}>
               Get a Quote
-            </a>
+            </Link>
           </div>
         </div>
       </div>

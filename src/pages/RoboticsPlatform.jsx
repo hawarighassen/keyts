@@ -61,21 +61,25 @@ export default function RoboticsPlatform() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    loadProjects();
-  }, []);
+    let ignore = false;
+    getPublishedProjects()
+      .then((data) => {
+        if (!ignore) {
+          setProjects(data);
+          setLoading(false);
+        }
+      })
+      .catch((err) => {
+        if (!ignore) {
+          setError(err.message || 'Unable to load robotics projects.');
+          setLoading(false);
+        }
+      });
 
-  const loadProjects = async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const data = await getPublishedProjects();
-      setProjects(data);
-    } catch (err) {
-      setError(err.message || 'Unable to load robotics projects.');
-    } finally {
-      setLoading(false);
-    }
-  };
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const categories = [
     {

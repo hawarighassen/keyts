@@ -43,11 +43,11 @@ export function LeadersSection() {
         <p className="partners-copy">We collaborate with organisations that share our commitment to hands-on education and future-ready skills.</p>
         <div className="partners-grid">
           <article className="partner-card">
-            <div className="partner-logo-wrap cb-logo-wrap"><img src="/partner-cb.png" alt="CB" /></div>
+            <div className="partner-logo-wrap cb-logo-wrap"><img src="/partner-cb.png" alt="CB" loading="lazy" decoding="async" /></div>
             <div><span className="partner-number">01</span><h3>CB</h3></div>
           </article>
           <article className="partner-card">
-            <div className="partner-logo-wrap gfi-logo-wrap"><img src="/partner-gfi.png" alt="GFI University" /></div>
+            <div className="partner-logo-wrap gfi-logo-wrap"><img src="/partner-gfi.png" alt="GFI University" loading="lazy" decoding="async" /></div>
             <div><span className="partner-number">02</span><h3>GFI University</h3></div>
           </article>
         </div>
